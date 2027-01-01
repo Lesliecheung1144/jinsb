@@ -10,6 +10,7 @@
 #import "Sources.h"
 
 #import "Kernel.h"
+#import "AppLimit.h"
 extern int inject_bootstrap(void);  // Inject.m
 #import "Bridge.h"
 #include <fcntl.h>
@@ -124,8 +125,10 @@ static void log_device(void) {
     [super viewDidLoad]; self.title = @"jinsb"; self.view.backgroundColor = UIColor.systemBackgroundColor;
     _tv = [[UITextView alloc] initWithFrame:self.view.bounds]; _tv.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
     _tv.editable = NO; _tv.delegate = self; _tv.font = [UIFont monospacedSystemFontOfSize:10 weight:UIFontWeightRegular]; [self.view addSubview:_tv];
-    self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"gearshape"] style:UIBarButtonItemStylePlain target:self action:@selector(openSettings)];
-    self.navigationItem.leftBarButtonItem.accessibilityLabel = T(@"Settings");
+    self.navigationItem.leftBarButtonItems = @[
+        [[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:@"gearshape"] style:UIBarButtonItemStylePlain target:self action:@selector(openSettings)],
+        [[UIBarButtonItem alloc] initWithTitle:T(@"Remove sideload limit") style:UIBarButtonItemStylePlain target:self action:@selector(removeSideloadLimit)] ];
+    self.navigationItem.leftBarButtonItems[0].accessibilityLabel = T(@"Settings");
     self.navigationItem.rightBarButtonItems = @[
         [[UIBarButtonItem alloc] initWithTitle:T(@"Inject") style:UIBarButtonItemStyleDone target:self action:@selector(inject)],
         [[UIBarButtonItem alloc] initWithTitle:T(@"Respring") style:UIBarButtonItemStylePlain target:self action:@selector(respring)],
@@ -165,6 +168,7 @@ static void log_device(void) {
     }
 }
 - (void)openSettings { [self.navigationController pushViewController:[JinsbSettingsViewController new] animated:YES]; }
+- (void)removeSideloadLimit { applimit_present(self); }   // Leslie fork: Cyanide-style free-profile mark removal (AppLimit.m)
 - (void)scrollViewWillBeginDragging:(UIScrollView *)v { self.reading = YES; }
 - (void)scrollViewDidScrollToTop:(UIScrollView *)v { self.reading = YES; }
 - (void)scrollViewDidEndDragging:(UIScrollView *)v willDecelerate:(BOOL)more { if (!more) [self scrollViewDidEndDecelerating:v]; }
