@@ -32,13 +32,13 @@ jobs:
           file "$APP/jinsb"
           mkdir -p Payload
           cp -R "$APP" Payload/
-          zip -qry jinsb-2.4.0-leslie.ipa Payload
-          ls -lh jinsb-2.4.0-leslie.ipa
-          shasum -a 256 jinsb-2.4.0-leslie.ipa
+          zip -qry jinsb-2.6.0-leslie.ipa Payload
+          ls -lh jinsb-2.6.0-leslie.ipa
+          shasum -a 256 jinsb-2.6.0-leslie.ipa
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         timeout-minutes: 5
         with:
-          name: jinsb-2.4.0-leslie
-          path: jinsb-2.4.0-leslie.ipa
+          name: jinsb-2.6.0-leslie
+          path: jinsb-2.6.0-leslie.ipa
           if-no-files-found: error
