@@ -227,5 +227,5 @@
 "None of them is on" = "均未开启";
 "its repo.json has a mistake: %@" = "其 repo.json 有错误：%@";
 "Remove sideload limit" = "移除侧载限制";
-"Remove the free-profile mark from sideloaded apps so more than 3 can be installed? The 7-day expiry does not change, and the mark comes back when a signature is refreshed." = "擦除侧载应用的免费签名标记，突破 3 个上限？7 天过期不变，刷新签名后标记会回来。";
-"Sideload limit" = "侧载限制";
+"Remove marks" = "移除标记";
+"Removes installd's free-profile marks from sideloaded apps, so more than 3 can be installed with a free account. This opens a kernel session, like Inject. The 7-day signing expiry is unchanged, and marks come back when an app is reinstalled or refreshed." = "擦除侧载 App 上 installd 的免费签名标记，这样免费账号也能装超过 3 个。会开启一次内核会话，和注入一样。7 天签名有效期不变；App 重装或刷新签名后标记会回来，需要再擦一次。";
